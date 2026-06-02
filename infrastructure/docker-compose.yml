@@ -32,6 +32,24 @@ services:
     networks:
       - mmo_network
 
+  # ─── Frontend Dashboard (Next.js) ───────────────────────────────────────────
+  frontend:
+    build:
+      context: ../frontend_dashboard
+      dockerfile: Dockerfile.frontend
+    container_name: mmo_frontend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - core_api
+    volumes:
+      - ../frontend_dashboard:/app
+      - /app/node_modules
+    networks:
+      - mmo_network
+
   # ─── Celery Worker (Media processing) ───────────────────────────────────────
   celery_worker:
     build:
